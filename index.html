@@ -13,7 +13,7 @@
 
         <header>
             <a class="vv" href="#">Vanja Vidović</a>
-            <nav>
+            <button type="button" class="mobile-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Otvori meni" style="display:none"><span></span><span></span><span></span></button><nav id="mobile-nav">
                 <ul>
                     <!-- <li><a href="#hero-id">Početna</a></li> -->
                     <li><a href="#procesSekcija">Proces</a></li>
@@ -1032,7 +1032,48 @@
             </div>
         </footer>
     </div>
-</body>
+<script>
+(() => {
+ const toggle=document.querySelector('.mobile-menu'),nav=document.getElementById('mobile-nav');
+ const close=()=>{toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Otvori meni');nav.classList.remove('mobile-open');};
+ toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Zatvori meni':'Otvori meni');nav.classList.toggle('mobile-open',open);});
+ nav.addEventListener('click',e=>{if(e.target.closest('a'))close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){close();toggle.focus();}});
+ document.addEventListener('click',e=>{if(!e.target.closest('header'))close();});
+ matchMedia('(max-width:1100px)').addEventListener('change',close);
+ let detailsOpen=false;
+ const galleryElement=document.querySelector('.gallery');
+ function syncDetails(){
+   document.querySelectorAll('.gallery-card').forEach((card,i)=>{
+     const panel=card.querySelector('.gallery-card-right');if(!panel)return;
+     let button=card.querySelector('.mobile-details');
+     if(!button){
+       panel.id='transformation-details-'+i;
+       button=document.createElement('button');button.type='button';button.className='mobile-details';button.style.display='none';button.setAttribute('aria-controls',panel.id);
+       button.addEventListener('click',()=>{detailsOpen=!detailsOpen;syncDetails();});panel.before(button);
+     }
+     button.setAttribute('aria-expanded',String(detailsOpen));
+     button.textContent=detailsOpen?'Zatvori detalje -':'Detalji transformacije +';
+     card.classList.toggle('details-open',detailsOpen);
+   });
+ }
+ syncDetails();
+ new MutationObserver(syncDetails).observe(galleryElement,{childList:true});
+})();
+</script><script>
+(() => {
+ const section=document.querySelector('.process'),steps=document.querySelector('.process-steps'),line=document.querySelector('.timeline');
+ const mobile=matchMedia('(max-width:700px)');
+ function positionMobileTimeline(){
+   if(!mobile.matches){for(const key of ['top','left','height','bottom'])line.style.removeProperty(key);return;}
+   const parent=section.getBoundingClientRect(),box=steps.getBoundingClientRect();
+   line.style.top=(box.top-parent.top+25)+'px';line.style.left=(box.left-parent.left)+'px';line.style.bottom='auto';line.style.height=Math.max(1,box.height-50)+'px';
+   if(typeof updateProgress==='function')updateProgress();
+ }
+ new ResizeObserver(positionMobileTimeline).observe(steps);
+ window.addEventListener('resize',positionMobileTimeline);window.addEventListener('load',positionMobileTimeline);mobile.addEventListener('change',positionMobileTimeline);positionMobileTimeline();
+})();
+</script></body>
 <script src="script.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
