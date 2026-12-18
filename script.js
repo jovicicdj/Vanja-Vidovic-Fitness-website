@@ -619,7 +619,9 @@ function playVideo(clickedVideo){
     klijent.textContent = selectedVideo.klijent;
     citat.textContent = selectedVideo.citat;
     trajanje.textContent = selectedVideo.trajanje;
+    video.pause();
     activeVideo.src = selectedVideo.src;
+    syncVideoControl();
     let videoDiv = document.querySelector(`${selectedVideo.class}`);
     videoDiv.classList.add("playing-video");
 
@@ -628,11 +630,49 @@ function playVideo(clickedVideo){
 firstVideo.addEventListener("click", () => playVideo("videoOne"));
 secondVideo.addEventListener("click", () => playVideo("videoTwo"));
 thirdVideo.addEventListener("click", () => playVideo("videoThree"));
-playVideoBtn.addEventListener("click", () =>{
-    video.play();
-    playVideoBtn.style.display = "none";
-    
-});
+const originalPlayIcon = playVideoBtn.innerHTML;
+const pauseIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><rect x="68" y="48" width="40" height="160" rx="8"/><rect x="148" y="48" width="40" height="160" rx="8"/></svg>';
+function syncVideoControl(){
+    const playing = !video.paused && !video.ended;
+    playVideoBtn.innerHTML = playing ? pauseIcon : originalPlayIcon;
+    playVideoBtn.style.display = playing ? 'none' : 'flex';
+    playVideoBtn.setAttribute('aria-label', playing ? 'Pauziraj video' : 'Pusti video');
+    playVideoBtn.setAttribute('type','button');
+    mainVideo.classList.toggle('is-playing',playing);
+}
+async function toggleMainVideo(){
+    if(video.paused || video.ended){try{await video.play();}catch{syncVideoControl();}}
+    else video.pause();
+}
+playVideoBtn.addEventListener('click',toggleMainVideo);
+video.addEventListener('click',toggleMainVideo);
+for(const event of ['play','pause','ended','emptied','error'])video.addEventListener(event,syncVideoControl);
+video.setAttribute('playsinline','');
+syncVideoControl();
+
+// Measure all three captions at the current width, keeping their shared height stable.
+const descriptionBox = document.querySelector('.main-video-description');
+function sizeTestimonialCaption(){
+    if(!matchMedia('(max-width:1100px)').matches){descriptionBox.style.removeProperty('min-height');return;}
+    const width = descriptionBox.getBoundingClientRect().width;
+    if(!width)return;
+    let height = 0;
+    for(const item of Object.values(videos)){
+        const clone = descriptionBox.cloneNode(true);
+        clone.setAttribute('aria-hidden','true');
+        Object.assign(clone.style,{position:'absolute',visibility:'hidden',pointerEvents:'none',width:width+'px',height:'auto',minHeight:'0',left:'0',top:'0',transform:'none'});
+        clone.querySelector('.klijent-ime').textContent=item.klijent;
+        clone.querySelector('.klijent-utisak').textContent=item.citat;
+        clone.querySelector('.trajanje-content').textContent=item.trajanje;
+        mainVideo.appendChild(clone);height=Math.max(height,clone.getBoundingClientRect().height);clone.remove();
+    }
+    descriptionBox.style.minHeight=Math.ceil(height)+'px';
+    mainVideo.style.setProperty('--caption-height',Math.ceil(height)+'px');
+}
+window.addEventListener('resize',sizeTestimonialCaption);
+window.addEventListener('load',sizeTestimonialCaption);
+if(document.fonts)document.fonts.ready.then(sizeTestimonialCaption);
+sizeTestimonialCaption();
 // mainVideo.addEventListener("click", () => {
 //     video.pause();
 //     playVideoBtn.style.display = "block";

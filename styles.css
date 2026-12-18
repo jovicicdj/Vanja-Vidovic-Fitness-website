@@ -1257,9 +1257,7 @@ main{
     transform: translate(-55%, -55%);
 }
 
-.playing-video{
-    border: 2px solid var(--primary-color) !important;
-}
+.playing-video{border-color:var(--primary-color)!important;}
 
 .ponuda{
     margin-top: 24px;
@@ -1796,3 +1794,32 @@ footer{
  .gallery-card .circle-navigation .active-circle{width:12px!important;height:12px!important}
 }
 
+
+/* Consistent video controls; responsive changes scoped below desktop. */
+.main-video.is-playing .play-video-btn{display:none!important;pointer-events:none}
+
+
+@media(max-width:1100px){
+ .gallery-card .mobile-details{border:1px solid var(--border-blue);border-radius:8px;box-shadow:inset 0 1px 0 rgba(135,206,250,.08)}
+ .gallery-card.details-open .mobile-details{border-radius:8px 8px 0 0;border-bottom:0}
+ .gallery-card .gallery-card-right{border:1px solid var(--border-blue);border-radius:0 0 10px 10px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+ .main-video .play-video-btn{width:clamp(44px,7vw,64px);height:clamp(44px,7vw,64px);padding:10px;border-width:2px;top:calc((100% - var(--caption-height,0px))/2)}
+ .main-video .play-video-btn svg{width:clamp(22px,3.5vw,32px);height:clamp(22px,3.5vw,32px)}
+ .testemonials-order button{width:clamp(28px,4vw,38px);height:clamp(28px,4vw,38px);padding:6px;border-width:1px;flex-shrink:0}
+ .testemonials-order button svg{width:clamp(14px,2vw,20px);height:clamp(14px,2vw,20px)}
+ .testemonials-wrapper .main-video video{aspect-ratio:16/10;object-fit:contain!important;background:#05070a}
+ .main-video-description{box-sizing:border-box;align-content:center}
+}
+
+@media(max-width:1100px){.testemonials .testemonials-order button{width:clamp(22px,2.8vw,30px);height:clamp(22px,2.8vw,30px);min-width:0;min-height:0;padding:4px;box-sizing:border-box;border-width:1px;flex:0 0 auto}.testemonials .testemonials-order button svg{width:clamp(11px,1.5vw,15px);height:clamp(11px,1.5vw,15px);display:block}.testemonials .testemonials-order{gap:6px}}
+
+/* The caption keeps its border; the video wrapper has none. */
+.testemonials-wrapper>.main-video{border:0;}
+
+
+.main-video>video{border-radius:12.5%;}
+
+
+/* Only the selected testimonial thumbnail is outlined. */
+.testemonials-wrapper>.video-1,.testemonials-wrapper>.video-2,.testemonials-wrapper>.video-3{border:2px solid transparent;}
+.testemonials-wrapper>.playing-video{border-color:var(--primary-color)!important;}
