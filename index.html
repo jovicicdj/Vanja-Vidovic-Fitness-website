@@ -1073,6 +1073,70 @@
  new ResizeObserver(positionMobileTimeline).observe(steps);
  window.addEventListener('resize',positionMobileTimeline);window.addEventListener('load',positionMobileTimeline);mobile.addEventListener('change',positionMobileTimeline);positionMobileTimeline();
 })();
+</script><script>
+(() => {
+ const tablet=matchMedia('(min-width:701px) and (max-width:1100px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+ const elements=[...document.querySelectorAll('[data-aos]')].filter(element=>!element.closest('.process'));
+ const seen=new WeakSet();let observer;
+ function configureTabletMotion(){
+   if(observer)observer.disconnect();
+   elements.forEach(element=>element.classList.remove('tablet-reveal','tablet-visible'));
+   if(!tablet.matches||reduce.matches||!('IntersectionObserver' in window))return;
+   observer=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('tablet-visible');seen.add(entry.target);observer.unobserve(entry.target);}});
+   },{rootMargin:'0px 0px -6% 0px',threshold:0});
+   elements.forEach(element=>{
+     element.classList.add('tablet-reveal');
+     const box=element.getBoundingClientRect();
+     if(seen.has(element)||box.top<window.innerHeight*.94){element.classList.add('tablet-visible');seen.add(element);}
+     else observer.observe(element);
+   });
+   requestAnimationFrame(()=>{if(typeof setTimelineLine==='function')setTimelineLine();if(typeof updateProgress==='function')updateProgress();});
+ }
+ tablet.addEventListener('change',configureTabletMotion);reduce.addEventListener('change',configureTabletMotion);
+ window.addEventListener('load',configureTabletMotion);configureTabletMotion();
+})();
+</script><script>
+(() => {
+ const phone=matchMedia('(max-width:700px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+ const elements=[...document.querySelectorAll('.hero-title,.hero-cta,.rezultati .gallery-header,.testemonials-header,.o-treneru,.ponuda-header,.plan-kartica,.faq-header,.faq-kartica,.finalni-cta,footer')];
+ const seen=new WeakSet();let observer;
+ function configurePhoneMotion(){
+   if(observer)observer.disconnect();
+   elements.forEach(element=>element.classList.remove('phone-reveal','phone-visible'));
+   if(!phone.matches||reduce.matches||!('IntersectionObserver' in window))return;
+   observer=new IntersectionObserver(entries=>{
+     for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('phone-visible');seen.add(entry.target);observer.unobserve(entry.target);}
+   },{rootMargin:'0px 0px -4% 0px',threshold:0});
+   for(const element of elements){
+     if(seen.has(element)||element.getBoundingClientRect().top<innerHeight*.96){seen.add(element);continue;}
+     element.classList.add('phone-reveal');observer.observe(element);
+   }
+ }
+ phone.addEventListener('change',configurePhoneMotion);reduce.addEventListener('change',configurePhoneMotion);
+ window.addEventListener('load',configurePhoneMotion);configurePhoneMotion();
+})();
+</script><script>
+(() => {
+ const section=document.querySelector('.process');
+ const small=matchMedia('(max-width:1100px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+ let observer,seen=false;
+ function configureStepsReveal(){
+   if(observer)observer.disconnect();
+   section.classList.remove('steps-section-reveal','steps-section-visible');
+   if(seen||!small.matches||reduce.matches||!('IntersectionObserver' in window))return;
+   if(section.getBoundingClientRect().top<innerHeight*.96){seen=true;return;}
+   section.classList.add('steps-section-reveal');
+   observer=new IntersectionObserver(entries=>{
+     if(entries.some(entry=>entry.isIntersecting)){
+       section.classList.add('steps-section-visible');seen=true;observer.disconnect();
+     }
+   },{rootMargin:'0px 0px -4% 0px',threshold:0});
+   observer.observe(section);
+ }
+ small.addEventListener('change',configureStepsReveal);reduce.addEventListener('change',configureStepsReveal);
+ window.addEventListener('load',configureStepsReveal);configureStepsReveal();
+})();
 </script></body>
 <script src="script.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

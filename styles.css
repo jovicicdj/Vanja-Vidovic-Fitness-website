@@ -1836,3 +1836,87 @@ footer{
  .rezultati .rezultati-cta{margin:0;padding:0;flex:0 0 auto}
 }
 
+
+/* Consistent phone section headings. */
+@media(max-width:700px){
+ .testemonials-header .gallery-header-left{width:100%;align-items:center;text-align:center}
+ .o-treneru-left>.oth-1{width:100%;text-align:center}
+ .ponuda-header-main>.gh-2{width:100%;text-align:center}
+ .process-header,.gallery-header-left,.faq-header,.o-treneru-left,.ponuda-header-main,.finalni-cta{gap:12px}
+ .ponuda-header-main{display:flex;flex-direction:column}
+ .process-header>.gh-1,.process-header>.gh-2,.gallery-header-left>.gh-1,.gallery-header-left>.gh-2,.faq-header>.gh-1,.faq-header>.gh-2,.o-treneru-left>.oth-1,.o-treneru-left>.oth-2,.ponuda-header-main>.gh-1,.ponuda-header-main>.gh-2,.finalni-cta>.gh-1,.finalni-cta>.gh-2{margin:0}
+}
+
+
+/* Tablet balance only; phone and desktop layouts retain their rules. */
+@media(min-width:701px) and (max-width:1100px){
+ .process-steps{gap:28px}
+ .process-step{grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center}
+ .process-step:nth-child(n) .step-photo{width:100%;aspect-ratio:4/3;max-height:300px;border-radius:12px;align-self:center}
+ .process-step:nth-child(n) .step-photo img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:12px}
+ .step-info{padding:clamp(14px,2vw,22px);gap:10px}
+ .step-info h3{font-size:clamp(20px,2.6vw,26px)}
+ .step-info p,.step-result{font-size:clamp(14px,1.7vw,17px);line-height:1.6}
+ .testemonials-wrapper{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .testemonials-wrapper>.video-1,.testemonials-wrapper>.video-2,.testemonials-wrapper>.video-3{flex-direction:column;min-height:0;overflow:hidden;border-radius:8px}
+ .testemonials-wrapper>div:not(.main-video)>video{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+ .testemonials-wrapper>div:not(.main-video)>.testemonials-order{width:100%;flex-direction:row;justify-content:center;padding:12px 8px;gap:10px}
+ .testemonials .testemonials-order p{font-size:clamp(11px,1.4vw,14px)}
+ .testemonials .testemonials-order button{width:30px;height:30px;padding:6px}
+ .testemonials .testemonials-order button svg{width:16px;height:16px}
+}
+
+
+/* Tablet: fluid detail scale and original alternating step order. */
+@media(min-width:701px) and (max-width:1100px){
+ .gallery-card .gallery-card-right{--detail-copy:clamp(16px,calc(10.7px + .75vw),19px);--detail-heading:clamp(19px,calc(12px + 1vw),23px);--detail-icon:clamp(27px,calc(14.7px + 1.75vw),34px);--detail-gap:clamp(20px,calc(6px + 2vw),28px);padding:clamp(24px,3.5vw,38px)}
+ .gallery-card .transformacija-ime{font-size:clamp(25px,calc(12.7px + 1.75vw),32px)}
+ .gallery-card .transformacija-redosled{font-size:clamp(15px,1.7vw,18px)}
+ .gallery-card .transformacija-redosled span{font-size:clamp(26px,3vw,33px)}
+ .process-step:nth-child(odd) .step-position{grid-column:1;grid-row:1}
+ .process-step:nth-child(odd) .step-photo{grid-column:3;grid-row:1}
+ .process-step:nth-child(even) .step-position{grid-column:3;grid-row:1}
+ .process-step:nth-child(even) .step-photo{grid-column:1;grid-row:1}
+ .process-step .step-info:after{display:block;width:18px;transform:translateY(-50%)}
+ .process-step:nth-child(odd) .step-info:after{left:100%;right:auto}
+ .process-step:nth-child(even) .step-info:after{right:100%;left:auto}
+}
+
+
+/* Airier tablet steps and gentle one-time scroll reveals. */
+@media(min-width:701px) and (max-width:1100px){
+ .process{padding-block:36px 48px}
+ .process-header{margin-bottom:44px}
+ .process-steps{gap:clamp(52px,7vw,78px)}
+ .process-step{min-height:230px}
+ .process-step:nth-child(n) .step-photo{width:86%;max-width:280px;max-height:210px;aspect-ratio:4/3;justify-self:center}
+ .process-step:nth-child(n) .step-position{max-width:330px;width:100%;justify-self:center}
+ .process-step .step-info{padding:clamp(12px,1.6vw,18px);gap:8px}
+ .process-step .step-number{font-size:clamp(16px,2vw,21px)}
+ .process-step .step-info h3{font-size:clamp(19px,2.2vw,24px)}
+ .process-step .step-info p,.process-step .step-result{font-size:clamp(13px,1.45vw,16px);line-height:1.6}
+ .process-step .step-info:after{width:var(--connector-width,18px)}
+}
+@media(min-width:701px) and (max-width:1100px) and (prefers-reduced-motion:no-preference){
+ [data-aos].tablet-reveal{opacity:0!important;transform:translateY(14px)!important;transition:opacity 400ms ease,transform 400ms ease!important}
+ [data-aos].tablet-reveal.tablet-visible{opacity:1!important;transform:translateY(0)!important}
+}
+
+/* Steps remain visible and stationary below 1100px. */
+@media(max-width:1099.98px){
+ .process[data-aos],.process [data-aos],.process [data-aos].tablet-reveal,.process [data-aos].tablet-reveal.tablet-visible{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+}
+
+
+/* Phone-only subtle reveals, excluding steps and the video player. */
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+ .phone-reveal{opacity:0!important;transform:translateY(10px)!important;transition:opacity 300ms ease-out,transform 300ms ease-out!important}
+ .phone-reveal.phone-visible{opacity:1!important;transform:none!important}
+}
+
+/* Reveal the entire steps section without moving its scroll-driven timeline. */
+@media(max-width:1100px) and (prefers-reduced-motion:no-preference){
+ .process.steps-section-reveal{opacity:0!important;transition:opacity 350ms ease-out!important;transform:none!important}
+ .process.steps-section-reveal.steps-section-visible{opacity:1!important}
+}
+
