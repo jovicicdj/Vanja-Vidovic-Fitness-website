@@ -1817,9 +1817,22 @@ footer{
 .testemonials-wrapper>.main-video{border:0;}
 
 
-.main-video>video{border-radius:12.5%;}
+@media(max-width:700px){.main-video>video{border-radius:12.5%;}}
 
 
 /* Only the selected testimonial thumbnail is outlined. */
 .testemonials-wrapper>.video-1,.testemonials-wrapper>.video-2,.testemonials-wrapper>.video-3{border:2px solid transparent;}
 .testemonials-wrapper>.playing-video{border-color:var(--primary-color)!important;}
+
+/* Compact phone badges and balanced vertical transformation spacing. */
+@media(max-width:700px){
+ .gallery-card .pre,.gallery-card .posle{font-size:clamp(9px,2.3vw,12px);line-height:1.2;padding:clamp(4px,1.2vw,7px) clamp(7px,2vw,11px);border-radius:5px;top:3%}
+ .rezultati{display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:auto;min-height:0}
+ .rezultati .gallery{height:auto;min-height:0;flex:0 0 auto;align-items:flex-start}
+ .rezultati .gallery-card{flex-direction:column;justify-content:space-between;gap:0;min-height:0;height:auto}
+ .rezultati .gallery-card-left{flex:0 0 auto;margin:0}
+ .gallery-card .mobile-details{margin-top:16px;margin-bottom:0}
+ .gallery-card .gallery-card-right{margin-top:0}
+ .rezultati .rezultati-cta{margin:0;padding:0;flex:0 0 auto}
+}
+
